@@ -160,8 +160,8 @@ def main():
     p.add_argument("--policies", default=str(evo.POLICY_PATH), help="policy file (.npz)")
     p.add_argument("--policy", type=int, default=0, help="which saved policy to play (see --list)")
     p.add_argument("--list", action="store_true", help="list the saved policies and exit")
-    p.add_argument("--seed", type=int, default=evo.SEED,
-                   help=f"piece sequence (default {evo.SEED}, the training seed; try others to test it fairly)")
+    p.add_argument("--seed", type=int,
+                   help=f"piece sequence (default {None}, the training seed; try others to test it fairly)")
     p.add_argument("--pieces", type=int, default=1000, help="stop after this many pieces")
     p.add_argument("--choices", type=int, default=1,
                    help="1 = always play the policy's top placement; 3 = random among its top 3, as in training")

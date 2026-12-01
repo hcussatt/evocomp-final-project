@@ -12,8 +12,9 @@ from tempfile import NamedTemporaryFile
 import numpy as np
 from nes_tetris import NESTetris, ORIENTATIONS
 
-SEED = 67
-rng = np.random.default_rng(67)
+# SEED = 67
+# rng = np.random.default_rng(67)
+rng = np.random.default_rng()
 
 # Housekeeping - be able to see where wells are, where holes are, height of the cols, etc.
 def analyze_board(board):
@@ -385,7 +386,8 @@ def evolutionary_controller(game=None, goal="flatness", controller_weights=None,
     if goal not in GOALS:
         raise ValueError(f"Unknown block goal: {goal}")
     if game is None:
-        game = NESTetris(seed=SEED)
+        # game = NESTetris(seed=SEED)
+        game = NESTetris()
     if controller_weights is None:
         controller_weights = rng.normal(size=(len(GOALS), 5 + len(PIECES)))
     if strategy_weights is None:
@@ -494,7 +496,7 @@ def evolutionary_strategizer(total_generations=10, num_parents=32, num_children=
     fitness_over_time = np.zeros((total_generations, 2))
     solutions_over_time = []
     diversity_over_time = np.zeros(total_generations)
-    game = NESTetris(seed=SEED)
+    game = NESTetris()
     print("what it do4")
     # the initialization proceedure
     population = [] # keep population of individuals in a list
